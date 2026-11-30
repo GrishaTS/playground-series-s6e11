@@ -1,0 +1,55 @@
+competition: playground-series-s6e11
+name: catboost_raw
+hypothesis: CatBoost ordered target statistics on all raw columns as categories capture exact-value signal.
+seed: 42
+metric: roc_auc
+prediction: probability
+submission_file: submission.csv
+data:
+  train_file: train.csv
+  test_file: test.csv
+  sample_submission_file: sample_submission.csv
+  id_column: id
+  target_column: is_fraud
+  features: &id001
+  - amount_usd
+  - hours_since_last_txn
+  - txn_count_last_24h
+  - distance_from_home_km
+  - card_age_months
+  - customer_age
+  - account_balance_usd
+  - cvv_retry_count
+  - velocity_score
+  - time_of_day_hour
+  - day_of_week
+  - merchant_risk_score
+  - prior_disputes
+  - merchant_category
+  - card_type
+  - auth_method
+  - channel
+  - device_type
+  - is_foreign_transaction
+  - is_new_merchant
+  - used_vpn
+  - ip_country_mismatch
+  - billing_shipping_mismatch
+  - is_ai_generated_scam_attempt
+split:
+  kind: stratified
+  n_splits: 5
+  group_column: null
+preprocess:
+  freq: false
+  digits: false
+  flag_count: true
+  te: false
+model_cat_features: *id001
+model:
+  kind: catboost
+  iterations: 1200
+  learning_rate: 0.08
+  depth: 4
+  l2_leaf_reg: 3
+  max_ctr_complexity: 1

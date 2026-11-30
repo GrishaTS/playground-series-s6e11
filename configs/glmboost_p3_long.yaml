@@ -1,0 +1,151 @@
+competition: playground-series-s6e11
+name: glmboost_p3_long
+hypothesis: glmboost_p3 with 2500 instead of 800 boosting rounds; checks underfitting of the LightGBM part.
+seed: 42
+metric: roc_auc
+prediction: probability
+submission_file: submission.csv
+data:
+  train_file: train.csv
+  test_file: test.csv
+  sample_submission_file: sample_submission.csv
+  id_column: id
+  target_column: is_fraud
+  features:
+  - amount_usd
+  - hours_since_last_txn
+  - txn_count_last_24h
+  - distance_from_home_km
+  - card_age_months
+  - customer_age
+  - account_balance_usd
+  - cvv_retry_count
+  - velocity_score
+  - time_of_day_hour
+  - day_of_week
+  - merchant_risk_score
+  - prior_disputes
+  - merchant_category
+  - card_type
+  - auth_method
+  - channel
+  - device_type
+  - is_foreign_transaction
+  - is_new_merchant
+  - used_vpn
+  - ip_country_mismatch
+  - billing_shipping_mismatch
+  - is_ai_generated_scam_attempt
+split:
+  kind: stratified
+  n_splits: 5
+  group_column: null
+preprocess:
+  freq: true
+  digits: true
+  flag_count: true
+  te: true
+  te_digits: true
+  te_pairs:
+  - - velocity_score
+    - merchant_risk_score
+  - - velocity_score
+    - cvv_retry_count
+  - - velocity_score
+    - txn_count_last_24h
+  - - velocity_score
+    - customer_age
+  - - velocity_score
+    - amount_usd
+  - - velocity_score
+    - hours_since_last_txn
+  - - velocity_score
+    - auth_method
+  - - velocity_score
+    - merchant_category
+  - - velocity_score
+    - is_new_merchant
+  - - merchant_risk_score
+    - cvv_retry_count
+  - - merchant_risk_score
+    - txn_count_last_24h
+  - - merchant_risk_score
+    - customer_age
+  - - merchant_risk_score
+    - amount_usd
+  - - merchant_risk_score
+    - hours_since_last_txn
+  - - merchant_risk_score
+    - auth_method
+  - - merchant_risk_score
+    - merchant_category
+  - - merchant_risk_score
+    - is_new_merchant
+  - - cvv_retry_count
+    - txn_count_last_24h
+  - - cvv_retry_count
+    - customer_age
+  - - cvv_retry_count
+    - amount_usd
+  - - cvv_retry_count
+    - hours_since_last_txn
+  - - cvv_retry_count
+    - auth_method
+  - - cvv_retry_count
+    - merchant_category
+  - - cvv_retry_count
+    - is_new_merchant
+  - - txn_count_last_24h
+    - customer_age
+  - - txn_count_last_24h
+    - amount_usd
+  - - txn_count_last_24h
+    - hours_since_last_txn
+  - - txn_count_last_24h
+    - auth_method
+  - - txn_count_last_24h
+    - merchant_category
+  - - txn_count_last_24h
+    - is_new_merchant
+  - - customer_age
+    - amount_usd
+  - - customer_age
+    - hours_since_last_txn
+  - - customer_age
+    - auth_method
+  - - customer_age
+    - merchant_category
+  - - customer_age
+    - is_new_merchant
+  - - amount_usd
+    - hours_since_last_txn
+  - - amount_usd
+    - auth_method
+  - - amount_usd
+    - merchant_category
+  - - amount_usd
+    - is_new_merchant
+  - - hours_since_last_txn
+    - auth_method
+  - - hours_since_last_txn
+    - merchant_category
+  - - hours_since_last_txn
+    - is_new_merchant
+  - - auth_method
+    - merchant_category
+  - - auth_method
+    - is_new_merchant
+  - - merchant_category
+    - is_new_merchant
+model:
+  kind: glmboost
+  C: 0.05
+  lgbm:
+    n_estimators: 2500
+    learning_rate: 0.03
+    num_leaves: 4
+    min_child_samples: 100
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.5
+    reg_lambda: 1.0

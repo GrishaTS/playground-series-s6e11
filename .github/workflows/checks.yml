@@ -1,0 +1,20 @@
+name: checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: "0.12.23"
+          enable-cache: true
+      - run: uv sync --locked --extra tracking
+      - run: uv run --locked --extra tracking ruff check .
+      - run: uv run --locked --extra tracking ruff format --check .
+      - run: uv run --locked --extra tracking pytest
