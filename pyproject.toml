@@ -1,7 +1,7 @@
 [project]
-name = "kaggle-competition-template"
+name = "playground-series-s6e11"
 version = "0.1.0"
-description = "Reproducible competition experiments with offline tracking"
+description = "Credit card fraud detection, Kaggle Playground Series S6E11"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

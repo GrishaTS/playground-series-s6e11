@@ -5,30 +5,36 @@ estimate the probability that a card transaction is fraud. The metric is ROC AUC
 synthetic: 699,960 training rows with 1.67% fraud, 299,984 test rows, 24 features (amounts, risk
 scores, transaction counts, card and device categories, six binary risk flags).
 
-My best submission, a stack of four models, reached 5-fold CV AUC 0.95048 and public LB 0.95076.
+I finished 1394th of 3,783 teams on the private leaderboard (AUC 0.94759), 0.0022 behind the
+top 10 (0.94975).
+
+My best submission, a stack of four models, reached 5-fold CV AUC 0.95048, public LB 0.95076 and
+private LB 0.94759.
 A tuned gradient boosting model on the raw columns scored 0.94737 CV and 0.94695 public, so
 almost all of the gain came from preprocessing rather than from the choice of model.
 
 ## Results
 
-All CV numbers are out-of-fold ROC AUC on the same five stratified folds (seed 42). Public is
-the Kaggle public leaderboard, about 20% of the test set.
+All CV numbers are out-of-fold ROC AUC on the same five stratified folds (seed 42). Public and
+private are the Kaggle leaderboards on two parts of the test set.
 
-| Run | Model and features | CV | Public |
-|---|---|---|---|
-| `stack-20261201-0010` | Logistic regression over the logits of four members | 0.95048 | **0.95076** |
-| `stack-20261130-2303` | Same, three members | 0.95042 | 0.95054 |
-| `glmboost_p3_long` | GLM-boost on P3, 2,500 rounds | 0.95004 | 0.95039 |
-| `glmboost_p5` | GLM-boost on P3 + 29 digit-key pairs | 0.95009 | 0.95030 |
-| `glmboost_p4` | GLM-boost on P3 + digit-key frequencies | 0.94992 | 0.95014 |
-| `glmboost_p3` | GLM-boost on P3 | 0.95008 | 0.95012 |
-| `lgbm_p3` | LightGBM, 4 leaves, on P3 | 0.94941 | 0.95006 |
-| `glmboost_p3_c03` | GLM-boost on P3, GLM `C=0.3` | 0.95002 | 0.95001 |
-| `realmlp_p3` | RealMLP with PLR embeddings on P3 | 0.94855 | 0.94991 |
-| `hgb_tuned` | HistGradientBoosting on raw columns, Optuna (50 trials) | 0.94737 | 0.94695 |
+| Run | Model and features | CV | Public | Private |
+|---|---|---|---|---|
+| `stack-20261201-0010` | Logistic regression over the logits of four members | 0.95048 | **0.95076** | 0.94759 |
+| `stack-20261130-2303` | Same, three members | 0.95042 | 0.95054 | 0.94751 |
+| `glmboost_p3_long` | GLM-boost on P3, 2,500 rounds | 0.95004 | 0.95039 | 0.94725 |
+| `glmboost_p5` | GLM-boost on P3 + 29 digit-key pairs | 0.95009 | 0.95030 | 0.94729 |
+| `glmboost_p4` | GLM-boost on P3 + digit-key frequencies | 0.94992 | 0.95014 | 0.94716 |
+| `glmboost_p3` | GLM-boost on P3 | 0.95008 | 0.95012 | 0.94720 |
+| `lgbm_p3` | LightGBM, 4 leaves, on P3 | 0.94941 | 0.95006 | 0.94655 |
+| `glmboost_p3_c03` | GLM-boost on P3, GLM `C=0.3` | 0.95002 | 0.95001 | 0.94717 |
+| `realmlp_p3` | RealMLP with PLR embeddings on P3 | 0.94855 | 0.94991 | 0.94607 |
+| `hgb_tuned` | HistGradientBoosting on raw columns, Optuna (50 trials) | 0.94737 | 0.94695 | 0.94374 |
 
 Public scores stay within 0.0014 of CV for every submission, and adversarial validation
-cannot tell train from test (AUC 0.5003), so CV is a fair guide to the private leaderboard.
+cannot tell train from test (AUC 0.5003). Private scores are 0.003 to 0.004 lower than CV for every
+run, but the order of our runs barely changes, and the whole top of the table sits in a narrow
+band (1st place: 0.95019).
 
 ## What worked
 
